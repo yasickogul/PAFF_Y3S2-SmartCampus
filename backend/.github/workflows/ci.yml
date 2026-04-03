@@ -1,0 +1,41 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Build & test (Java 21 + MongoDB)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build and run tests
+        env:
+          JWT_SECRET: ci-test-only-secret-string-that-is-at-least-256-bits-long-here
+          GOOGLE_CLIENT_ID: dummy-ci-value
+          GOOGLE_CLIENT_SECRET: dummy-ci-value
+          FRONTEND_URL: http://localhost:5173
+          UPLOAD_DIR: /tmp/sc-uploads
+        run: mvn -B clean verify --no-transfer-progress
+        # Tests use embedded MongoDB (flapdoodle) — no external service needed
+
+      - name: Upload test reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: surefire-reports-${{ github.run_number }}
+          path: target/surefire-reports/
+          retention-days: 14
