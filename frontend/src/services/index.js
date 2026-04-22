@@ -49,6 +49,8 @@ export const notificationService = {
 // ── Module E – Auth ─────────────────────────────────────────────────
 export const authService = {
   getMe: () => api.get('/auth/me'),
+  signup: (data) => api.post('/auth/signup', data),
+  login: (data) => api.post('/auth/login', data),
   initiateGoogleLogin: () => {
     // Must hit the Spring backend OAuth endpoint (Vite only proxies `/api`).
     window.location.href = 'http://localhost:8080/oauth2/authorization/google'
