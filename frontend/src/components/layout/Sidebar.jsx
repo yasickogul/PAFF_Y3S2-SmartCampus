@@ -11,7 +11,7 @@ const navItems = [
   { to: '/dashboard',  label: 'Dashboard',  icon: LayoutDashboard },
   { to: '/resources',  label: 'Resources',  icon: Building2 },
   { to: '/bookings',   label: 'Bookings',   icon: CalendarDays },
-  { to: '/tickets',    label: 'Tickets',    icon: Wrench },
+  { to: '/tickets',    label: 'My tickets', icon: Wrench },
 ]
 
 const adminItems = [
@@ -22,7 +22,7 @@ const adminItems = [
 ]
 
 export default function Sidebar() {
-  const { user, isAdmin, logout } = useAuth()
+  const { user, isAdmin, isTechnician, logout } = useAuth()
   const { unreadCount } = useNotifications()
   const navigate = useNavigate()
 
@@ -49,6 +49,16 @@ export default function Sidebar() {
             <span>{label}</span>
           </NavLink>
         ))}
+        {isTechnician && (
+          <NavLink
+            to="/technician/tickets"
+            className={({ isActive }) =>
+              `${styles.navItem} ${isActive ? styles.active : ''}`}
+          >
+            <Wrench size={16} />
+            <span>Technician queue</span>
+          </NavLink>
+        )}
 
         {/* Notifications */}
         <NavLink

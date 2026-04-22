@@ -7,7 +7,7 @@ import { useNotifications } from '../context/NotificationContext'
 import { formatDate, bookingStatusBadge, ticketStatusBadge } from '../utils/helpers'
 
 export default function DashboardPage() {
-  const { user, isAdmin } = useAuth()
+  const { user, isAdmin, isTechnician } = useAuth()
   const { unreadCount } = useNotifications()
   const [bookings, setBookings] = useState([])
   const [tickets, setTickets]   = useState([])
@@ -16,12 +16,12 @@ export default function DashboardPage() {
   useEffect(() => {
     Promise.all([
       bookingService.getMyBookings(),
-      ticketService.getMyTickets(),
+      isTechnician ? ticketService.getAll() : ticketService.getMyTickets(),
     ]).then(([b, t]) => {
       setBookings(b.data.slice(0, 5))
       setTickets(t.data.slice(0, 5))
     }).finally(() => setLoading(false))
-  }, [])
+  }, [isTechnician])
 
   const statCards = [
     {
@@ -38,7 +38,7 @@ export default function DashboardPage() {
       icon: Wrench,
       color: 'var(--color-warning)',
       bg: 'var(--color-warning-s)',
-      to: '/tickets',
+      to: isTechnician ? '/technician/tickets' : '/tickets',
     },
     {
       label: 'Notifications',
@@ -103,8 +103,8 @@ export default function DashboardPage() {
         {/* Recent tickets */}
         <div className="card" style={{ padding: 20 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <h2 style={{ fontSize: 15, fontWeight: 600 }}>Recent tickets</h2>
-            <Link to="/tickets" style={{ fontSize: 13, color: 'var(--color-primary)' }}>View all</Link>
+            <h2 style={{ fontSize: 15, fontWeight: 600 }}>{isTechnician ? 'Recent queue tickets' : 'Recent tickets'}</h2>
+            <Link to={isTechnician ? '/technician/tickets' : '/tickets'} style={{ fontSize: 13, color: 'var(--color-primary)' }}>View all</Link>
           </div>
           {loading ? <LoadingRows /> : tickets.length === 0
             ? <Empty message="No tickets yet" />
@@ -129,6 +129,11 @@ export default function DashboardPage() {
         <Link to="/tickets/new" className="btn btn-outline">
           <Wrench size={15} /> Report incident
         </Link>
+        {isTechnician && (
+          <Link to="/technician/tickets" className="btn btn-outline">
+            <Wrench size={15} /> Technician queue
+          </Link>
+        )}
         {isAdmin && (
           <Link to="/admin/bookings" className="btn btn-outline">
             <Building2 size={15} /> Admin panel
