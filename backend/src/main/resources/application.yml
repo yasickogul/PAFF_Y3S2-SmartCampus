@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: smart-campus-backend
+
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/smartcampus}
+      auto-index-creation: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:dummy-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:dummy-google-client-secret}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/google"
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 15MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-in-production-use-256-bits-min}
+    expiration-ms: 86400000
+
+  file-storage:
+    upload-dir: ${UPLOAD_DIR:./uploads}
+
+  cors:
+    allowed-origins: "http://localhost:5173, http://localhost:3000"
+
+  frontend-redirect-url: ${FRONTEND_URL:http://localhost:5173}
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
