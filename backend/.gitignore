@@ -1,0 +1,16 @@
+target/
+*.jar
+*.war
+.idea/
+*.iml
+.vscode/
+logs/
+*.log
+uploads/
+.env
+.env.local
+application-dev.yml
+application-prod.yml
+.DS_Store
+Thumbs.db
+../test.txt

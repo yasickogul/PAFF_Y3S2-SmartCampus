@@ -14,12 +14,27 @@
   box-shadow: var(--shadow-lg);
   padding: 48px 40px;
   width: 100%;
-  max-width: 400px;
+  max-width: 430px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
 }
 
 .logoMark {
@@ -58,6 +73,25 @@
   background: var(--color-surface-2);
   border-color: var(--color-border-dark);
 }
+
+.divider {
+  width: 100%;
+  position: relative;
+  color: var(--color-text-3);
+  font-size: 12px;
+  margin: 4px 0;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: var(--color-border);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
 
 .hint {
   font-size: 12px;

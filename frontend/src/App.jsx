@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { NotificationProvider } from './context/NotificationContext'
-import { PrivateRoute, AdminRoute, PublicOnlyRoute } from './components/layout/RouteGuards'
+import { PrivateRoute, AdminRoute, TechnicianRoute, PublicOnlyRoute } from './components/layout/RouteGuards'
 import AppLayout from './components/layout/AppLayout'
 
 // Auth
@@ -15,6 +15,7 @@ import ResourceDetailPage from './pages/ResourceDetailPage'
 import BookingsPage      from './pages/BookingsPage'
 import NewBookingPage    from './pages/NewBookingPage'
 import TicketsPage       from './pages/TicketsPage'
+import TechnicianTicketsPage from './pages/TechnicianTicketsPage'
 import NewTicketPage     from './pages/NewTicketPage'
 import TicketDetailPage  from './pages/TicketDetailPage'
 import NotificationsPage from './pages/NotificationsPage'
@@ -51,6 +52,7 @@ export default function App() {
 
             {/* Module C – Tickets */}
             <Route path="/tickets"          element={<TicketsPage />} />
+            <Route path="/technician/tickets" element={<TechnicianRoute><TechnicianTicketsPage /></TechnicianRoute>} />
             <Route path="/tickets/new"      element={<NewTicketPage />} />
             <Route path="/tickets/:id"      element={<TicketDetailPage />} />
 

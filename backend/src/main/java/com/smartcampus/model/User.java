@@ -5,6 +5,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
 
@@ -22,6 +23,9 @@ public class User {
 
     @Indexed(unique = true)
     private String email;
+
+    @JsonIgnore
+    private String passwordHash;
 
     @Builder.Default
     private Role role = Role.USER;

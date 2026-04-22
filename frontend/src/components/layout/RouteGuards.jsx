@@ -32,6 +32,20 @@ export function AdminRoute({ children }) {
   return children
 }
 
+/** Redirects non-technicians/admins to /dashboard */
+export function TechnicianRoute({ children }) {
+  const { isAdmin, isTechnician, loading } = useAuth()
+
+  if (loading) return (
+    <div className="page-loader">
+      <div className="spinner" style={{ width: 32, height: 32 }} />
+    </div>
+  )
+
+  if (!isAdmin && !isTechnician) return <Navigate to="/dashboard" replace />
+  return children
+}
+
 /** Redirects authenticated users away from /login */
 export function PublicOnlyRoute({ children }) {
   const { isAuthenticated, loading } = useAuth()

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import api from '../services/api'
+import { authService } from '../services'
 
 const AuthContext = createContext(null)
 
@@ -7,6 +8,17 @@ export function AuthProvider({ children }) {
   const [user, setUser]       = useState(null)
   const [token, setToken]     = useState(() => sessionStorage.getItem('sc_token'))
   const [loading, setLoading] = useState(true)
+
+  const setSession = useCallback((nextToken, nextUser) => {
+    if (nextToken) {
+      sessionStorage.setItem('sc_token', nextToken)
+      setToken(nextToken)
+    } else {
+      sessionStorage.removeItem('sc_token')
+      setToken(null)
+    }
+    setUser(nextUser || null)
+  }, [])
 
   // Fetch /api/auth/me whenever token changes
   useEffect(() => {
@@ -24,15 +36,24 @@ export function AuthProvider({ children }) {
 
   // Called from /auth/callback page after OAuth redirect
   const handleOAuthCallback = useCallback((newToken) => {
-    sessionStorage.setItem('sc_token', newToken)
-    setToken(newToken)
-  }, [])
+    setSession(newToken, null)
+  }, [setSession])
+
+  const login = useCallback(async (payload) => {
+    const res = await authService.login(payload)
+    setSession(res.data.token, res.data.user)
+    return res.data.user
+  }, [setSession])
+
+  const signup = useCallback(async (payload) => {
+    const res = await authService.signup(payload)
+    setSession(res.data.token, res.data.user)
+    return res.data.user
+  }, [setSession])
 
   const logout = useCallback(() => {
-    sessionStorage.removeItem('sc_token')
-    setToken(null)
-    setUser(null)
-  }, [])
+    setSession(null, null)
+  }, [setSession])
 
   const isAdmin       = user?.role === 'ADMIN'
   const isTechnician  = user?.role === 'TECHNICIAN'
@@ -42,7 +63,7 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider value={{
       user, token, loading,
       isAuthenticated, isAdmin, isTechnician,
-      handleOAuthCallback, logout,
+      handleOAuthCallback, login, signup, logout,
     }}>
       {children}
     </AuthContext.Provider>
