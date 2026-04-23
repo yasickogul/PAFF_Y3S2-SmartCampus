@@ -20,6 +20,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  animation: cardIn .35s ease;
 }
 
 .toggle {
@@ -28,6 +29,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+.toggle button {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.toggle button:hover {
+  transform: translateY(-1px);
+}
 
 .form {
   width: 100%;
@@ -35,6 +42,14 @@
   flex-direction: column;
   gap: 10px;
   text-align: left;
+}
+.formAnim {
+  animation: formSwap .25s ease;
+}
+
+.slideDown {
+  animation: slideDown .25s ease;
+  transform-origin: top;
 }
 
 .logoMark {
@@ -96,4 +111,19 @@
 .hint {
   font-size: 12px;
   color: var(--color-text-3);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes formSwap {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
