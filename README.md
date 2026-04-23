@@ -31,7 +31,7 @@ docker run -d -p 27017:27017 --name mongo mongo:6
 cd backend
 
 # Set environment variables
-export MONGO_URI=mongodb+srv://YK:y2k1@cluster0.oyvvd.mongodb.net/smartcampus?appName=Cluster0
+export MONGODB_URI="mongodb+srv://<username>:<password>@cluster0.oyvvd.mongodb.net/smartcampus?retryWrites=true&w=majority"
 
 export JWT_SECRET=replace-with-a-long-random-256-bit-secret-string-here
 export GOOGLE_CLIENT_ID=your_google_client_id
@@ -42,6 +42,8 @@ export FRONTEND_URL=http://localhost:5173
 mvn spring-boot:run
 ```
 API available at **http://localhost:8080**
+
+If your password has special characters (`@`, `:`, `/`, `#`, `%`), URL-encode it before placing it in `MONGODB_URI`.
 
 ### 3 – Frontend setup
 ```bash

@@ -52,9 +52,9 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form onSubmit={handleSubmit} className={`${styles.form} ${styles.formAnim}`} key={mode}>
           {mode === 'signup' && (
-            <div className="form-group">
+            <div className={`form-group ${styles.slideDown}`}>
               <label className="form-label">Full name</label>
               <input className="form-input" required value={form.name} onChange={e => set('name', e.target.value)} />
             </div>

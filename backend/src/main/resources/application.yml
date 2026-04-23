@@ -9,7 +9,7 @@ spring:
 
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://localhost:27017/smartcampus}
+      uri: ${MONGODB_URI:mongodb+srv://YK:y2k1@cluster0.oyvvd.mongodb.net/smartcampus?appName=Cluster0}
       auto-index-creation: true
 
   security:

@@ -10,6 +10,4 @@ import java.util.List;
 public interface ResourceRepository extends MongoRepository<Resource, String> {
 
     List<Resource> findByStatus(Resource.ResourceStatus status);
-
-    Object search(Object any, Object any2, Object any3, Object any4);
 }
