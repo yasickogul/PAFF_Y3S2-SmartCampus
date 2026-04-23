@@ -41,10 +41,23 @@ class ResourceServiceTest {
     }
 
     @Test
-    void search_delegatesToRepository() {
-        when(resourceRepository.search(any(), any(), any(), any())).thenReturn(List.of());
-        resourceService.search("LAB", "ACTIVE", "Block A", 20);
-        verify(resourceRepository).search("LAB", "ACTIVE", "Block A", 20);
+    void search_filtersResourcesInService() {
+        Resource labA = Resource.builder().id("res-1").name("Lab A")
+            .type(Resource.ResourceType.LAB)
+            .status(Resource.ResourceStatus.ACTIVE)
+            .location("Block A").capacity(30).build();
+        Resource hallB = Resource.builder().id("res-2").name("Hall B")
+            .type(Resource.ResourceType.LECTURE_HALL)
+            .status(Resource.ResourceStatus.ACTIVE)
+            .location("Block B").capacity(100).build();
+
+        when(resourceRepository.findAll()).thenReturn(List.of(labA, hallB));
+
+        List<Resource> result = resourceService.search("LAB", "ACTIVE", "Block A", 20);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.getFirst().getId()).isEqualTo("res-1");
+        verify(resourceRepository).findAll();
     }
 
     @Test
