@@ -5,6 +5,7 @@ import { formatDateTime, ticketStatusBadge, priorityBadge, getErrorMessage } fro
 import PageHeader from '../components/ui/PageHeader'
 import DataTable from '../components/ui/DataTable'
 import Modal from '../components/ui/Modal'
+import styles from './TechnicianTicketsPage.module.css'
 
 const STATUSES = ['ALL', 'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'REJECTED']
 const UPDATABLE = ['IN_PROGRESS', 'RESOLVED', 'CLOSED', 'REJECTED']
@@ -96,11 +97,11 @@ export default function TechnicianTicketsPage() {
   ]
 
   return (
-    <div style={{ maxWidth: 1100 }}>
+    <div className={styles.page}>
       <PageHeader title="Technician tickets" subtitle="View all incident tickets and update work progress" />
-      <div style={{ display: 'flex', gap: 6, marginBottom: 16, flexWrap: 'wrap' }}>
+      <div className={styles.filters}>
         {STATUSES.map(s => (
-          <button key={s} onClick={() => setFilter(s)} className="btn btn-sm" style={{
+          <button key={s} onClick={() => setFilter(s)} className={`btn btn-sm ${styles.filterBtn}`} style={{
             background: filter === s ? 'var(--color-primary)' : 'var(--color-surface)',
             color: filter === s ? '#fff' : 'var(--color-text-2)',
             border: `1px solid ${filter === s ? 'var(--color-primary)' : 'var(--color-border)'}`,
@@ -113,8 +114,8 @@ export default function TechnicianTicketsPage() {
 
       <Modal open={detailModal} onClose={() => setDetailModal(false)} title="Update ticket" width={560}>
         {selected && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ background: 'var(--color-surface-2)', borderRadius: 'var(--radius-md)', padding: '12px 14px', fontSize: 13 }}>
+          <div className={styles.detailStack}>
+            <div className={styles.summary}>
               <p style={{ marginBottom: 6, fontWeight: 500 }}>{selected.description}</p>
               <p style={{ color: 'var(--color-text-3)' }}>{selected.location} · {selected.category?.replace(/_/g, ' ')}</p>
             </div>
@@ -139,7 +140,7 @@ export default function TechnicianTicketsPage() {
                 <textarea className="form-textarea" rows={2} value={rejectReason} onChange={e => setRejectReason(e.target.value)} />
               </div>
             )}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+            <div className={styles.actions}>
               <button className="btn btn-outline" onClick={() => setDetailModal(false)}>Close</button>
               <button className="btn btn-primary" onClick={handleUpdate} disabled={submitting || (newStatus === 'REJECTED' && !rejectReason.trim())}>
                 {submitting ? <span className="spinner" style={{ width: 14, height: 14 }} /> : 'Save update'}
